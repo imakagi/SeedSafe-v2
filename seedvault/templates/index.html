@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeedSafe — BIP-39 Cryptographic Vault</title>
+  <link rel="icon" type="image/png" href="/static/img/icon.png">
+  <link rel="stylesheet" href="/static/css/metamask.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <img src="/static/img/logo_64.png" alt="SeedSafe Logo" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-title">Seed<span>Safe</span></div>
+      </div>
+      <div class="header-actions">
+        <div class="offline-pill">
+          <span class="status-dot"></span>
+          <span>100% Offline</span>
+        </div>
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Light / Dark Mode">☀️</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav">
+      <button id="tab-encrypt-btn" class="tab-btn active">Encrypt Vault</button>
+      <button id="tab-decrypt-btn" class="tab-btn">Decrypt Vault</button>
+    </nav>
+
+    <!-- Tab 1: Encrypt Vault -->
+    <main id="tab-encrypt-content" class="tab-content active">
+      <h2 class="section-title">Secret Recovery Phrase</h2>
+      <p class="section-desc">
+        Enter your 12 or 24-word recovery phrase or paste from clipboard. Your phrase will be verified against the official BIP-39 dictionary and encrypted locally.
+      </p>
+
+      <!-- Length & Action Toolbar -->
+      <div class="toolbar-row">
+        <div class="length-selector">
+          <button id="btn-12" class="length-option active">12 Words</button>
+          <button id="btn-24" class="length-option">24 Words</button>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-paste-phrase" class="btn-secondary" title="Paste phrase from clipboard">
+            <span>📋</span> Paste
+          </button>
+          <button id="btn-copy-phrase" class="btn-secondary" title="Copy phrase to clipboard">
+            <span>📋</span> Copy
+          </button>
+          <button id="btn-mask-phrase" class="btn-secondary" title="Hide or reveal phrase">
+            <span>👁️</span> Hide
+          </button>
+          <button id="btn-clear-phrase" class="btn-secondary" title="Clear all words">
+            <span>🗑️</span> Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Phrase Grid -->
+      <div class="phrase-grid-container">
+        <div id="encrypt-grid" class="phrase-grid"></div>
+        <div id="autocomplete-dropdown" class="autocomplete-dropdown"></div>
+      </div>
+
+      <div class="phrase-meta-bar">
+        <span id="phrase-status" class="phrase-validity">0/12 words</span>
+        <span class="phrase-hint">Press Tab or Space to auto-complete</span>
+      </div>
+
+      <!-- Credentials Form -->
+      <div class="form-group" style="margin-top: 18px;">
+        <label class="form-label" for="pwd-encrypt">Master Password</label>
+        <div class="input-with-button">
+          <input type="password" id="pwd-encrypt" class="form-input" placeholder="Enter strong vault password" autocomplete="new-password">
+          <button type="button" id="pwd-encrypt-toggle" class="input-icon-btn" title="Show/Hide Password">👁️</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="magic-encrypt">Magic Number</label>
+        <input type="text" id="magic-encrypt" class="form-input" placeholder="e.g. 74829 (any integer pepper)">
+        <div class="form-helper">Secondary secret factor used in Argon2id key derivation. Both password and magic number are required to decrypt.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="notes-encrypt">Vault Notes (Optional)</label>
+        <textarea id="notes-encrypt" class="form-textarea" placeholder="e.g. Ledger hardware backup, derivation path m/44'/60'/0'/0"></textarea>
+      </div>
+
+      <!-- Submit Action -->
+      <button id="btn-submit-encrypt" class="btn-primary">
+        Encrypt & Download Vault (.xxxx)
+      </button>
+    </main>
+
+    <!-- Tab 2: Decrypt Vault -->
+    <main id="tab-decrypt-content" class="tab-content">
+      <h2 class="section-title">Restore from Vault</h2>
+      <p class="section-desc">
+        Select your encrypted <code>.xxxx</code> file and enter the credentials used when creating the vault.
+      </p>
+
+      <!-- File Dropzone -->
+      <div id="dropzone" class="dropzone">
+        <div class="dropzone-icon">📁</div>
+        <div id="dropzone-text" class="dropzone-text">Click or drag & drop .xxxx vault file here</div>
+        <div class="dropzone-sub">Local binary file format</div>
+        <input type="file" id="file-input" accept=".xxxx" style="display: none;">
+      </div>
+
+      <!-- Credentials Form -->
+      <div class="form-group">
+        <label class="form-label" for="pwd-decrypt">Master Password</label>
+        <div class="input-with-button">
+          <input type="password" id="pwd-decrypt" class="form-input" placeholder="Enter vault password">
+          <button type="button" id="pwd-decrypt-toggle" class="input-icon-btn" title="Show/Hide Password">👁️</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="magic-decrypt">Magic Number</label>
+        <input type="text" id="magic-decrypt" class="form-input" placeholder="Enter integer pepper used during encryption">
+      </div>
+
+      <!-- Submit Action -->
+      <button id="btn-submit-decrypt" class="btn-primary">
+        Decrypt Vault
+      </button>
+
+      <!-- Decrypted Result -->
+      <div id="result-card" class="result-card">
+        <div class="result-header">
+          <div class="result-title">Secret Recovery Phrase</div>
+          <div class="action-buttons">
+            <button id="btn-copy-result" class="btn-secondary">
+              <span>📋</span> Copy to clipboard
+            </button>
+            <button id="btn-mask-result" class="btn-secondary">
+              <span>👁️</span> Hide
+            </button>
+          </div>
+        </div>
+
+        <div id="decrypt-grid" class="phrase-grid"></div>
+
+        <div class="form-group" style="margin-top: 16px; margin-bottom: 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label class="form-label" style="margin-bottom: 0;">Decrypted Notes</label>
+            <button id="btn-copy-notes" class="btn-secondary" style="padding: 3px 8px; font-size: 11px;">
+              <span>📋</span> Copy
+            </button>
+          </div>
+          <div id="notes-display" class="notes-display-box">No notes attached.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MetaMask-style Toast Notification -->
+  <div id="toast" class="toast-container">Notification</div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

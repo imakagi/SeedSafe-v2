@@ -27,29 +27,29 @@ from . import vault
 from . import wordlist
 
 # ---------------------------------------------------------------------------
-# Design System & Palette (Modern Cyber Vault Dark Theme)
+# Design System & Palette (MetaMask Clean Minimal Dark Theme)
 # ---------------------------------------------------------------------------
-BG_DARK = "#0B0F19"          # Deep obsidian background
-BG_PANEL = "#111827"         # Card background (slate-900)
-BG_CARD = "#162032"          # Elevated inner card
-BG_FIELD = "#1F2937"         # Input background (gray-800)
-BG_FIELD_FOCUS = "#26354A"   # Focused input background
-BORDER_MUTED = "#374151"     # Border subtle (gray-700)
-BORDER_FOCUS = "#10B981"     # Emerald focus glow
-BORDER_WARN = "#F59E0B"      # Amber warning border
+BG_DARK = "#141618"          # MetaMask charcoal background
+BG_PANEL = "#1D2024"         # MetaMask card background
+BG_CARD = "#24272A"          # MetaMask tile background
+BG_FIELD = "#24272A"         # Input background
+BG_FIELD_FOCUS = "#2B2E33"   # Focused input background
+BORDER_MUTED = "#3B4046"     # Subtle neutral border
+BORDER_FOCUS = "#0376C9"     # MetaMask Blue focus ring
+BORDER_WARN = "#D73A49"      # Warning border
 
-ACCENT = "#10B981"           # Vibrant Emerald Green
-ACCENT_HOVER = "#059669"
-ACCENT_CYAN = "#06B6D4"      # Neon Cyan
-ACCENT_CYAN_HOVER = "#0891B2"
-ACCENT_MUTED = "#132E27"
+ACCENT = "#0376C9"           # MetaMask Brand Blue
+ACCENT_HOVER = "#0261A4"
+ACCENT_CYAN = "#0376C9"
+ACCENT_CYAN_HOVER = "#0261A4"
+ACCENT_MUTED = "#1E293B"
 
-TEXT_PRIMARY = "#F9FAFB"     # White / crisp text
-TEXT_SECONDARY = "#9CA3AF"   # Muted slate
-TEXT_SUBTLE = "#6B7280"      # Dimmed helper text
-SUCCESS = "#10B981"
-WARNING = "#F59E0B"
-DANGER = "#EF4444"
+TEXT_PRIMARY = "#FFFFFF"     # Clean white
+TEXT_SECONDARY = "#9FA6AE"   # Neutral muted slate
+TEXT_SUBTLE = "#848C96"      # Muted number label
+SUCCESS = "#28A745"          # Standard green
+WARNING = "#D73A49"
+DANGER = "#D73A49"
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
@@ -1095,21 +1095,12 @@ class SeedSafeApp(ctk.CTk):
         )
         subtitle.pack(anchor="w")
 
-        # Security Badges Right
-        badge_box = ctk.CTkFrame(inner, fg_color="transparent")
-        badge_box.pack(side="right")
-
-        offline_badge = ctk.CTkFrame(badge_box, fg_color=ACCENT_MUTED, corner_radius=12, border_width=1, border_color=ACCENT)
-        offline_badge.pack(side="right", padx=(6, 0))
+        # Status Pill Right (MetaMask clean standard)
+        status_pill = ctk.CTkFrame(inner, fg_color=BG_CARD, corner_radius=12, border_width=1, border_color=BORDER_MUTED)
+        status_pill.pack(side="right")
         ctk.CTkLabel(
-            offline_badge, text="100% OFFLINE", font=(FONT_FAMILY, 10, "bold"), text_color=SUCCESS
-        ).pack(padx=8, pady=3)
-
-        crypto_badge = ctk.CTkFrame(badge_box, fg_color="#172554", corner_radius=12, border_width=1, border_color="#1D4ED8")
-        crypto_badge.pack(side="right")
-        ctk.CTkLabel(
-            crypto_badge, text="AES-GCM + ARGON2ID", font=(FONT_FAMILY, 10, "bold"), text_color="#60A5FA"
-        ).pack(padx=8, pady=3)
+            status_pill, text="● 100% Offline", font=(FONT_FAMILY, 11, "bold"), text_color=TEXT_SECONDARY
+        ).pack(padx=10, pady=4)
 
     def set_status(self, message: str, kind: Optional[str] = None):
         color = TEXT_SECONDARY
