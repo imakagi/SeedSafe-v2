@@ -54,8 +54,13 @@ DANGER = "#D73A49"
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
+import sys
+
 FONT_FAMILY = "Segoe UI" if os.name == "nt" else "Ubuntu Sans" if "Ubuntu" in os.uname().version else "Helvetica"
-ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+    ASSETS_DIR = os.path.join(sys._MEIPASS, "assets")
+else:
+    ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
 
 class SeedBox(ctk.CTkFrame):

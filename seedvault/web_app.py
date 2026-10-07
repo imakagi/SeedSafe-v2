@@ -15,8 +15,14 @@ from . import file_format
 from . import vault
 from . import wordlist
 
-TEMPLATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
-STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+import sys
+
+if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+    TEMPLATE_DIR = os.path.join(sys._MEIPASS, "seedvault", "templates")
+    STATIC_DIR = os.path.join(sys._MEIPASS, "seedvault", "static")
+else:
+    TEMPLATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
+    STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 
 app = Flask(
     __name__,
