@@ -15,6 +15,8 @@
   let decryptedWordsCache = [];
   let decryptedNotesCache = '';
   let selectedFile = null;
+  let selectedFilePath = null;
+  let lastSavedPath = null;
 
   // DOM Elements
   const tabEncryptBtn = document.getElementById('tab-encrypt-btn');
@@ -38,6 +40,9 @@
   const magicEncrypt = document.getElementById('magic-encrypt');
   const notesEncrypt = document.getElementById('notes-encrypt');
   const btnSubmitEncrypt = document.getElementById('btn-submit-encrypt');
+  const saveSuccessBox = document.getElementById('save-success-box');
+  const saveSuccessPath = document.getElementById('save-success-path');
+  const btnOpenFolder = document.getElementById('btn-open-folder');
 
   const dropzone = document.getElementById('dropzone');
   const fileInput = document.getElementById('file-input');
@@ -524,11 +529,40 @@
       pwdDecryptToggle.textContent = isPwd ? '🔒' : '👁️';
     });
 
+    // Folder reveal button
+    if (btnOpenFolder) {
+      btnOpenFolder.addEventListener('click', () => {
+        if (lastSavedPath) {
+          fetch('/api/reveal-folder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ path: lastSavedPath })
+          });
+        }
+      });
+    }
+
     // Encrypt Submit
     btnSubmitEncrypt.addEventListener('click', handleEncryptSubmit);
 
     // Decrypt Dropzone & File picker
-    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('click', async () => {
+      // First attempt native OS file chooser
+      try {
+        const res = await fetch('/api/select-vault-file', { method: 'POST' });
+        const data = await res.json();
+        if (data && data.success && data.file_path) {
+          selectedFilePath = data.file_path;
+          selectedFile = null;
+          dropzoneText.textContent = `${data.filename} (${(data.size_bytes / 1024).toFixed(1)} KB)`;
+          showToast(`✓ Loaded: ${data.filename}`);
+          return;
+        } else if (data && data.cancelled) {
+          return;
+        }
+      } catch (err) {}
+      fileInput.click();
+    });
     fileInput.addEventListener('change', (e) => {
       if (e.target.files && e.target.files[0]) {
         handleFileSelected(e.target.files[0]);
@@ -625,10 +659,10 @@
     }
 
     btnSubmitEncrypt.disabled = true;
-    btnSubmitEncrypt.textContent = 'Deriving keys & encrypting...';
+    btnSubmitEncrypt.textContent = 'Choose location & encrypting...';
 
     try {
-      const res = await fetch('/api/encrypt', {
+      const res = await fetch('/api/save-vault', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -640,28 +674,29 @@
         })
       });
 
+      const data = await res.json();
       if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error || 'Encryption failed');
+        throw new Error(data.error || 'Encryption failed');
       }
 
-      // Download blob
-      const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `seedsafe_vault_${Date.now()}.xxxx`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.URL.revokeObjectURL(url);
+      if (data.cancelled) {
+        showToast('Save cancelled. No file was saved.');
+        return;
+      }
 
-      showToast('✓ Vault encrypted & downloaded successfully');
+      if (data.success && data.saved_path) {
+        lastSavedPath = data.saved_path;
+        if (saveSuccessBox && saveSuccessPath) {
+          saveSuccessPath.textContent = data.saved_path;
+          saveSuccessBox.style.display = 'block';
+        }
+        showToast(`✓ Vault saved to: ${data.filename}`);
+      }
     } catch (e) {
       showToast(`Error: ${e.message}`);
     } finally {
       btnSubmitEncrypt.disabled = false;
-      btnSubmitEncrypt.textContent = 'Encrypt & Download Vault (.xxxx)';
+      btnSubmitEncrypt.textContent = 'Encrypt & Save Vault (.xxxx)';
     }
   }
 
@@ -670,12 +705,13 @@
   // -------------------------------------------------------------------------
   function handleFileSelected(file) {
     selectedFile = file;
+    selectedFilePath = null;
     dropzoneText.textContent = file.name;
     showToast(`Loaded ${file.name}`);
   }
 
   async function handleDecryptSubmit() {
-    if (!selectedFile) {
+    if (!selectedFile && !selectedFilePath) {
       showToast('Please select a .xxxx vault file');
       return;
     }
@@ -695,16 +731,28 @@
     btnSubmitDecrypt.disabled = true;
     btnSubmitDecrypt.textContent = 'Authenticating & decrypting...';
 
-    const formData = new FormData();
-    formData.append('file', selectedFile);
-    formData.append('password', password);
-    formData.append('magic_number', magic);
-
     try {
-      const res = await fetch('/api/decrypt', {
-        method: 'POST',
-        body: formData
-      });
+      let res;
+      if (selectedFilePath) {
+        res = await fetch('/api/decrypt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            file_path: selectedFilePath,
+            password: password,
+            magic_number: magic
+          })
+        });
+      } else {
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+        formData.append('password', password);
+        formData.append('magic_number', magic);
+        res = await fetch('/api/decrypt', {
+          method: 'POST',
+          body: formData
+        });
+      }
 
       const data = await res.json();
       if (!res.ok || !data.success) {

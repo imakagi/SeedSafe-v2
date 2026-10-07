@@ -97,3 +97,72 @@ def test_decrypt_wrong_password_fails(client):
     }, content_type="multipart/form-data")
     assert dec_res.status_code == 400
     assert "error" in json.loads(dec_res.data)
+
+
+def test_save_vault_and_direct_decrypt(client, tmp_path, monkeypatch):
+    words = list(wordlist.BIP39_WORDS[:12])
+    pwd = "DirectSavePassword"
+    magic = "999"
+    target_path = str(tmp_path / "custom_wallet.xxxx")
+
+    # Mock ask_save_path to return target_path
+    monkeypatch.setattr("seedvault.file_dialogs.ask_save_path", lambda default_name: target_path)
+
+    res = client.post("/api/save-vault", json={
+        "seed_type": 12,
+        "words": words,
+        "password": pwd,
+        "magic_number": magic,
+        "notes": "Direct saved note"
+    })
+    assert res.status_code == 200
+    data = json.loads(res.data)
+    assert data["success"] is True
+    assert data["saved_path"] == target_path
+    assert data["filename"] == "custom_wallet.xxxx"
+
+    # Verify file was written to disk
+    import os
+    assert os.path.exists(target_path)
+    assert os.path.getsize(target_path) > 54
+
+    # Test select_vault_file endpoint
+    monkeypatch.setattr("seedvault.file_dialogs.ask_open_path", lambda: target_path)
+    sel_res = client.post("/api/select-vault-file")
+    assert sel_res.status_code == 200
+    sel_data = json.loads(sel_res.data)
+    assert sel_data["success"] is True
+    assert sel_data["file_path"] == target_path
+    assert sel_data["filename"] == "custom_wallet.xxxx"
+
+    # Test decrypt with file_path JSON
+    dec_res = client.post("/api/decrypt", json={
+        "file_path": target_path,
+        "password": pwd,
+        "magic_number": magic
+    })
+    assert dec_res.status_code == 200
+    dec_data = json.loads(dec_res.data)
+    assert dec_data["success"] is True
+    assert dec_data["words"] == words
+    assert dec_data["notes"] == "Direct saved note"
+
+    # Test reveal_folder endpoint
+    rev_res = client.post("/api/reveal-folder", json={"path": target_path})
+    assert rev_res.status_code == 200
+    assert json.loads(rev_res.data)["success"] is True
+
+
+def test_save_vault_cancelled(client, monkeypatch):
+    monkeypatch.setattr("seedvault.file_dialogs.ask_save_path", lambda default_name: None)
+    res = client.post("/api/save-vault", json={
+        "seed_type": 12,
+        "words": list(wordlist.BIP39_WORDS[:12]),
+        "password": "Password123",
+        "magic_number": "123",
+        "notes": ""
+    })
+    assert res.status_code == 200
+    data = json.loads(res.data)
+    assert data.get("cancelled") is True
+

@@ -96,20 +96,119 @@ def encrypt_vault():
         return jsonify({"error": f"Encryption failed: {str(e)}"}), 500
 
 
+from . import file_dialogs
+
+
+@app.route("/api/save-vault", methods=["POST"])
+def save_vault():
+    """
+    Prompts the user with native OS Save As dialog to choose exact location,
+    encrypts the vault, and writes directly to disk.
+    """
+    try:
+        data = request.get_json(silent=True) or {}
+        seed_type = int(data.get("seed_type", 12))
+        words = data.get("words", [])
+        password = data.get("password", "")
+        magic_number = str(data.get("magic_number", "")).strip()
+        notes = data.get("notes", "")
+
+        if not password:
+            return jsonify({"error": "Master password cannot be empty."}), 400
+        if not magic_number or not magic_number.isdigit():
+            return jsonify({"error": "Magic number must be an integer."}), 400
+
+        # Validate & encrypt payload
+        file_bytes = vault.encrypt_seed(
+            seed_type=seed_type,
+            words=words,
+            password=password,
+            magic_number=magic_number,
+            notes=notes,
+            check_bip39=True
+        )
+
+        # Open native OS Save Dialog
+        default_filename = f"seedsafe_vault_{int(time.time())}.xxxx"
+        save_path = file_dialogs.ask_save_path(default_filename)
+
+        if not save_path:
+            return jsonify({"cancelled": True, "message": "Save cancelled by user."})
+
+        # Write directly to user's chosen path
+        with open(save_path, "wb") as f:
+            f.write(file_bytes)
+
+        return jsonify({
+            "success": True,
+            "saved_path": save_path,
+            "filename": os.path.basename(save_path),
+            "size_bytes": len(file_bytes)
+        })
+    except (vault.ValidationError, crypto_engine.CryptoError) as e:
+        return jsonify({"error": str(e)}), 400
+    except Exception as e:
+        return jsonify({"error": f"Failed to save vault: {str(e)}"}), 500
+
+
+@app.route("/api/select-vault-file", methods=["POST"])
+def select_vault_file():
+    """Opens native OS file chooser to select a .xxxx vault file."""
+    path = file_dialogs.ask_open_path()
+    if not path:
+        return jsonify({"cancelled": True})
+
+    try:
+        size = os.path.getsize(path)
+        return jsonify({
+            "success": True,
+            "file_path": path,
+            "filename": os.path.basename(path),
+            "size_bytes": size
+        })
+    except Exception as e:
+        return jsonify({"error": f"Could not read file: {e}"}), 400
+
+
+@app.route("/api/reveal-folder", methods=["POST"])
+def reveal_folder():
+    """Opens the operating system file manager at the given path."""
+    data = request.get_json(silent=True) or {}
+    path = data.get("path", "")
+    if path:
+        file_dialogs.reveal_in_file_manager(path)
+    return jsonify({"success": True})
+
+
 @app.route("/api/decrypt", methods=["POST"])
 def decrypt_vault():
-    """Decrypts an uploaded .xxxx file with password & magic number."""
+    """Decrypts a vault from direct disk path or uploaded multipart file."""
     try:
-        if "file" not in request.files:
+        file_bytes = None
+
+        # Check direct disk path first (from native file chooser)
+        if request.is_json:
+            data = request.get_json(silent=True) or {}
+            file_path = data.get("file_path", "")
+            password = data.get("password", "")
+            magic_number = str(data.get("magic_number", "")).strip()
+            if file_path and os.path.exists(file_path):
+                with open(file_path, "rb") as f:
+                    file_bytes = f.read()
+        else:
+            password = request.form.get("password", "")
+            magic_number = request.form.get("magic_number", "").strip()
+            file_path = request.form.get("file_path", "")
+            if file_path and os.path.exists(file_path):
+                with open(file_path, "rb") as f:
+                    file_bytes = f.read()
+            elif "file" in request.files:
+                uploaded_file = request.files["file"]
+                if uploaded_file.filename != "":
+                    file_bytes = uploaded_file.read()
+
+        if not file_bytes:
             return jsonify({"error": "No .xxxx vault file provided."}), 400
-
-        uploaded_file = request.files["file"]
-        if uploaded_file.filename == "":
-            return jsonify({"error": "No file selected."}), 400
-
-        file_bytes = uploaded_file.read()
-        password = request.form.get("password", "")
-        magic_number = request.form.get("magic_number", "").strip()
 
         payload = vault.decrypt_seed(file_bytes, password, magic_number)
         return jsonify({
