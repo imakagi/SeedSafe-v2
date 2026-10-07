@@ -60,12 +60,24 @@
   // -------------------------------------------------------------------------
   // Initialize
   // -------------------------------------------------------------------------
-  async function init() {
-    initTheme();
-    setupTabs();
-    setupGrid(currentSeedType);
-    setupEvents();
-    await loadBip39Wordlist();
+  function init() {
+    try {
+      setupGrid(currentSeedType);
+    } catch (e) {
+      console.error('setupGrid error:', e);
+    }
+    try {
+      setupTabs();
+      setupEvents();
+    } catch (e) {
+      console.error('setupEvents error:', e);
+    }
+    try {
+      initTheme();
+    } catch (e) {
+      console.warn('initTheme error:', e);
+    }
+    loadBip39Wordlist().catch((e) => console.warn(e));
   }
 
   // -------------------------------------------------------------------------
@@ -88,40 +100,51 @@
   // Theme Management
   // -------------------------------------------------------------------------
   function initTheme() {
-    const saved = localStorage.getItem('seedsafe-theme') || 'dark';
+    let saved = 'dark';
+    try {
+      saved = localStorage.getItem('seedsafe-theme') || 'dark';
+    } catch (e) {}
     document.documentElement.setAttribute('data-theme', saved);
     updateThemeIcon(saved);
 
-    themeToggle.addEventListener('click', () => {
-      const curr = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = curr === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('seedsafe-theme', next);
-      updateThemeIcon(next);
-    });
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const curr = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = curr === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('seedsafe-theme', next);
+        } catch (e) {}
+        updateThemeIcon(next);
+      });
+    }
   }
 
   function updateThemeIcon(theme) {
-    themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    if (themeToggle) {
+      themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
   }
 
   // -------------------------------------------------------------------------
   // Tabs Navigation
   // -------------------------------------------------------------------------
   function setupTabs() {
-    tabEncryptBtn.addEventListener('click', () => {
-      tabEncryptBtn.classList.add('active');
-      tabDecryptBtn.classList.remove('active');
-      tabEncryptContent.classList.add('active');
-      tabDecryptContent.classList.remove('active');
-    });
+    if (tabEncryptBtn && tabDecryptBtn) {
+      tabEncryptBtn.addEventListener('click', () => {
+        tabEncryptBtn.classList.add('active');
+        tabDecryptBtn.classList.remove('active');
+        tabEncryptContent.classList.add('active');
+        tabDecryptContent.classList.remove('active');
+      });
 
-    tabDecryptBtn.addEventListener('click', () => {
-      tabDecryptBtn.classList.add('active');
-      tabEncryptBtn.classList.remove('active');
-      tabDecryptContent.classList.add('active');
-      tabEncryptContent.classList.remove('active');
-    });
+      tabDecryptBtn.addEventListener('click', () => {
+        tabDecryptBtn.classList.add('active');
+        tabEncryptBtn.classList.remove('active');
+        tabDecryptContent.classList.add('active');
+        tabEncryptContent.classList.remove('active');
+      });
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -129,13 +152,27 @@
   // -------------------------------------------------------------------------
   function setupGrid(count) {
     currentSeedType = count;
-    encryptGrid.innerHTML = '';
+    if (!encryptGrid) return;
+
     if (count === 24) {
       encryptGrid.classList.add('cols-4');
     } else {
       encryptGrid.classList.remove('cols-4');
     }
 
+    // Check if tiles already match count (e.g. pre-rendered HTML)
+    const existingTiles = encryptGrid.querySelectorAll('.word-tile');
+    if (existingTiles.length === count) {
+      existingTiles.forEach((tile, idx) => {
+        const input = tile.querySelector('.tile-input');
+        const status = tile.querySelector('.tile-status');
+        if (input) attachInputListeners(input, tile, status, idx + 1);
+      });
+      updatePhraseCounter();
+      return;
+    }
+
+    encryptGrid.innerHTML = '';
     for (let i = 1; i <= count; i++) {
       const tile = document.createElement('div');
       tile.className = 'word-tile';
@@ -151,6 +188,7 @@
       input.autocomplete = 'off';
       input.spellcheck = false;
       input.dataset.index = i;
+      input.placeholder = 'word';
 
       const status = document.createElement('span');
       status.className = 'tile-status';
@@ -730,6 +768,11 @@
     }, 2800);
   }
 
-  // Start app on DOM ready
-  document.addEventListener('DOMContentLoaded', init);
+  // Start app immediately or on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
+
