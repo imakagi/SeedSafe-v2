@@ -17,7 +17,7 @@
   </p>
 
   <p align="center">
-    A sovereign, offline desktop application engineered to safely store, validate, encrypt, and decrypt 12 and 24-word cryptocurrency recovery seed phrases in an authenticated <code>.xxxx</code> binary vault format.
+    An offline desktop application engineered to safely store, validate, encrypt, and decrypt 12 and 24-word cryptocurrency recovery seed phrases in an authenticated <code>.xxxx</code> binary vault format.
   </p>
 </div>
 
@@ -26,11 +26,11 @@
 ## 🔲 Minecraft UI/UX
 
 <div align="center">
- <img src="https://imagetourl.cloud/1roitiau6rl2.png"" alt="SeedSafe-v2" width="100%" />
+ <img src="https://imagetourl.cloud/1roitiau6rl2.png" alt="SeedSafe-v2" width="100%" />
  </div>
 
 --- 
-SeedSafe features an authentic **Minecraft GUI design system** paired with zero-latency synthesized **Cyber Audio Effects** and strictly monochrome iconography:
+SeedSafe features an authentic **Minecraft GUI design system** paired with synthesized **Cyber Audio Effects** and strictly monochrome iconography:
 
 - **Authentic Minecraft GUI Layout**: 3D beveled stone panels, chunky pixel typography (local offline *Press Start 2P* and *Silkscreen*), and creative inventory tabs.
 - **Inventory Item Slot Grid**: 12 and 24-word phrases are formatted as Minecraft item slots with selection cursor outlines, pixel indices (`01.`, `02.`...), and inline verification indicators.
@@ -61,7 +61,7 @@ SeedSafe features an authentic **Minecraft GUI design system** paired with zero-
 - **🔐 Defense-in-Depth Cryptography**:
   - **Argon2id Key Derivation**: High memory and computational hardness ($128\text{ MB}$, $t=4$, $p=2$) over `Password + Magic Number (Pepper) + 32-byte Salt`.
   - **AES-256-GCM Authenticated Encryption**: Cryptographically guarantees both confidentiality and ciphertext integrity.
-  - **Unified Error Channel**: Wrong passwords, incorrect magic numbers, and file tampering all return an identical authentication error to thwart side-channel analysis.
+  - **Unified Error Channel**: Wrong passwords, incorrect magic numbers, and file tampering all return an identical authentication error so the error does not reveal which check failed.
 
 ---
 
@@ -109,8 +109,8 @@ The generated `.xxxx` file uses an exact binary layout:
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/imakagi/SeedSafe.git
-   cd SeedSafe
+   git clone https://github.com/imakagi/SeedSafe-v2.git
+   cd SeedSafe-v2
    ```
 
 2. **Install Python dependencies**:
@@ -129,7 +129,7 @@ The generated `.xxxx` file uses an exact binary layout:
 |---|---|---|
 | `python3 main.py` | **Desktop Window** (Default) | Native desktop application window via PyWebView + Flask loopback |
 | `python3 main.py --web` | **Web Browser** | Local loopback server (`http://127.0.0.1:5000`) opened in default browser |
-| `python3 main.py --tk` | **CustomTkinter** | Native desktop Tkinter interface with clean MetaMask theme |
+| `python3 main.py --tk` | **CustomTkinter** | Native desktop Tkinter interface with Minecraft theme |
 
 ---
 
@@ -152,10 +152,21 @@ The generated `.xxxx` file uses an exact binary layout:
 3. Enter your **Master Password** and **Magic Number**.
 4. Click **Decrypt Vault**.
 5. Upon successful authentication:
-   - The recovered seed phrase appears in the MetaMask numbered grid.
+   - The recovered seed phrase appears in the numbered grid.
    - Click **📋 Copy to clipboard** to copy the phrase.
    - Click **👁️ Hide** to mask the words when needed.
    - View or copy any attached notes.
+
+---
+
+## 🧪 Running Tests
+
+Install pytest, then run the test suite:
+
+```bash
+pip install pytest
+python -m pytest tests/
+```
 
 ---
 
@@ -174,7 +185,6 @@ pyinstaller --noconfirm --onefile --windowed \
   --add-data "seedvault/templates:seedvault/templates" \
   --add-data "seedvault/static:seedvault/static" \
   --add-data "assets:assets" \
-  --add-data "english.txt:." \
   --collect-all webview \
   --collect-all flask \
   --collect-all argon2 \
@@ -192,7 +202,7 @@ The resulting standalone executable will be located in the `dist/` directory.
 > SeedSafe uses zero-knowledge authenticated encryption. If you lose your **Master Password**, your **Magic Number**, or the **`.xxxx` file**, the data is mathematically unrecoverable.
 
 - **Air-Gapped Operation**: For high-value crypto holdings, run SeedSafe on an air-gapped machine or booted Live Linux environment (e.g. Tails / Ubuntu Live USB).
-- **Double Secret Factor**: The Magic Number acts as a distinct secret factor. Even an attacker with memory dumps or dictionary rainbow tables cannot decrypt the vault without both the password and the magic number.
+- **Double Secret Factor**: The Magic Number is a second secret factor: an attacker needs both the password and the magic number to derive the vault key, so choose a magic number that is not easy to guess.
 - **Clipboard Hygiene**: Remember to clear your clipboard after pasting your seed phrase into your hardware wallet or signer.
 
 ---
@@ -200,3 +210,5 @@ The resulting standalone executable will be located in the `dist/` directory.
 ## 📄 License
 
 This project is open-source and released under the [MIT License](LICENSE).
+
+Bundled fonts: Press Start 2P and Silkscreen, used under the SIL Open Font License.
