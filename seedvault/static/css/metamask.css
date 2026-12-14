@@ -1,109 +1,152 @@
 /* ==========================================================================
-   SeedSafe — Clean MetaMask UI/UX Design System
-   Standard, minimalist, trustworthy Web3 interface.
-   Zero neon/AI-generated clutter. Authentic MetaMask wallet aesthetic.
+   SeedSafe — Minecraft UI/UX & Monochrome Design System
+   Authentic retro Minecraft GUI, pixel-perfect beveled panels,
+   item slot phrase grids, and strictly monochrome iconography.
    ========================================================================== */
 
+/* Local Offline Fonts */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/static/fonts/pressstart2p.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/static/fonts/silkscreen.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/static/fonts/silkscreen-bold.ttf') format('truetype');
+}
+
 :root {
-  /* Light Mode (Default) */
-  --bg-app: #F2F4F6;
-  --bg-card: #FFFFFF;
-  --bg-tile: #F8F9FA;
-  --bg-tile-hover: #ECEFF2;
-  --bg-input: #FFFFFF;
-  --border-subtle: #E2E4E8;
-  --border-card: #D6D9DC;
-  --border-tile: #D6D9DC;
-  --border-focus: #0376C9;
+  /* Dark / Netherite Bedrock Mode (Default) */
+  --bg-app: #101010;
+  --bg-card: #202020;
+  --bg-panel: #262626;
+  --bg-slot: #141414;
+  --bg-slot-hover: #1e1e1e;
+  --bg-slot-focus: #141414;
+  --bg-input: #121212;
+  --bg-btn: #383838;
+  --bg-btn-hover: #484848;
+  --bg-btn-active: #2a2a2a;
+  --bg-primary: #444444;
+  --bg-primary-hover: #545454;
+  --bg-primary-active: #323232;
 
-  --text-primary: #141618;
-  --text-secondary: #535A61;
-  --text-muted: #848C96;
-  --text-inverse: #FFFFFF;
+  --border-black: #000000;
+  --border-light: #444444;
+  --border-dark: #121212;
+  --border-focus: #ffffff;
+  --border-slot-light: #383838;
+  --border-slot-dark: #0a0a0a;
 
-  --primary: #0376C9;
-  --primary-hover: #0261A4;
-  --primary-active: #014D84;
-  --primary-subtle: rgba(3, 118, 201, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --text-muted: #777777;
+  --text-shadow: #000000;
 
-  --danger: #D73A49;
-  --danger-subtle: #FFECEE;
-  --success: #28A745;
-  --success-subtle: #E6F8EA;
+  --shadow-bevel-outer: inset 3px 3px 0px var(--border-light), inset -3px -3px 0px var(--border-dark);
+  --shadow-bevel-btn: inset 2px 2px 0px #666666, inset -2px -2px 0px #181818;
+  --shadow-bevel-btn-active: inset -2px -2px 0px #666666, inset 2px 2px 0px #181818;
+  --shadow-bevel-slot: inset 2px 2px 0px var(--border-slot-dark), inset -2px -2px 0px var(--border-slot-light);
+  --shadow-bevel-input: inset 2px 2px 0px #0a0a0a, inset -2px -2px 0px #333333;
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-  --shadow-dropdown: 0 4px 20px rgba(0, 0, 0, 0.15);
-
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-pill: 24px;
+  --font-pixel-heading: 'Press Start 2P', 'Courier New', monospace;
+  --font-pixel-ui: 'Silkscreen', 'Courier New', monospace;
 }
 
-[data-theme="dark"] {
-  /* MetaMask Dark Theme */
-  --bg-app: #141618;
-  --bg-card: #1D2024;
-  --bg-tile: #24272A;
-  --bg-tile-hover: #2B2E33;
-  --bg-input: #1D2024;
-  --border-subtle: #24272A;
-  --border-card: #2B2E33;
-  --border-tile: #3B4046;
-  --border-focus: #0376C9;
+[data-theme="light"] {
+  /* Classic Minecraft Stone Mode */
+  --bg-app: #7f7f7f;
+  --bg-card: #c6c6c6;
+  --bg-panel: #b8b8b8;
+  --bg-slot: #8b8b8b;
+  --bg-slot-hover: #9c9c9c;
+  --bg-slot-focus: #8b8b8b;
+  --bg-input: #e0e0e0;
+  --bg-btn: #707070;
+  --bg-btn-hover: #8b8b8b;
+  --bg-btn-active: #585858;
+  --bg-primary: #5c5c5c;
+  --bg-primary-hover: #727272;
+  --bg-primary-active: #484848;
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #9FA6AE;
-  --text-muted: #6A737D;
-  --text-inverse: #141618;
+  --border-black: #000000;
+  --border-light: #ffffff;
+  --border-dark: #555555;
+  --border-focus: #000000;
+  --border-slot-light: #ffffff;
+  --border-slot-dark: #373737;
 
-  --primary: #0376C9;
-  --primary-hover: #1098FC;
-  --primary-active: #0261A4;
-  --primary-subtle: rgba(3, 118, 201, 0.15);
+  --text-primary: #111111;
+  --text-secondary: #444444;
+  --text-muted: #666666;
+  --text-shadow: #888888;
 
-  --danger: #E96B6B;
-  --danger-subtle: rgba(233, 107, 107, 0.15);
-  --success: #34D399;
-  --success-subtle: rgba(52, 211, 153, 0.15);
-
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-dropdown: 0 6px 24px rgba(0, 0, 0, 0.5);
+  --shadow-bevel-outer: inset 3px 3px 0px var(--border-light), inset -3px -3px 0px var(--border-dark);
+  --shadow-bevel-btn: inset 2px 2px 0px #ffffff, inset -2px -2px 0px #373737;
+  --shadow-bevel-btn-active: inset -2px -2px 0px #ffffff, inset 2px 2px 0px #373737;
+  --shadow-bevel-slot: inset 2px 2px 0px var(--border-slot-dark), inset -2px -2px 0px var(--border-slot-light);
+  --shadow-bevel-input: inset 2px 2px 0px #373737, inset -2px -2px 0px #ffffff;
 }
 
-/* Reset & Base */
+/* Reset & Global */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-pixel-ui);
   background-color: var(--bg-app);
   color: var(--text-primary);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 24px 16px 40px;
+  padding: 24px 16px 48px;
+  background-image: 
+    linear-gradient(45deg, rgba(0, 0, 0, 0.25) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(0, 0, 0, 0.25) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.25) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.25) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
 }
 
-/* App Container (MetaMask Card Frame) */
+/* Monochrome Icon Class */
+.mono-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  fill: currentColor;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* App Container (Minecraft GUI Main Window) */
 .app-container {
   width: 100%;
-  max-width: 620px;
+  max-width: 660px;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
+  border: 4px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-outer), 0 8px 24px rgba(0, 0, 0, 0.7);
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 /* Top App Header */
@@ -111,9 +154,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 20px;
   background-color: var(--bg-card);
+  border-bottom: 3px solid var(--border-black);
 }
 
 .brand-wrapper {
@@ -123,20 +166,27 @@ body {
 }
 
 .brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-md);
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  border: 2px solid var(--border-black);
+  background: #111111;
 }
 
 .brand-title {
-  font-size: 19px;
-  font-weight: 700;
+  font-family: var(--font-pixel-heading);
+  font-size: 16px;
+  letter-spacing: 1px;
   color: var(--text-primary);
-  letter-spacing: -0.3px;
+  text-shadow: 2px 2px 0px var(--text-shadow);
 }
 
 .brand-title span {
-  color: var(--primary);
+  color: #dddddd;
+}
+
+[data-theme="light"] .brand-title span {
+  color: #333333;
 }
 
 .header-actions {
@@ -149,299 +199,410 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background-color: var(--bg-tile);
-  border: 1px solid var(--border-subtle);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
+  padding: 5px 9px;
+  font-family: var(--font-pixel-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: var(--bg-slot);
+  border: 2px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-slot);
 }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--success);
+.status-pixel {
+  width: 6px;
+  height: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 0 2px #ffffff;
+  display: inline-block;
 }
 
-.theme-toggle-btn {
-  background: transparent;
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-md);
-  color: var(--text-secondary);
+[data-theme="light"] .status-pixel {
+  background-color: #111111;
+  box-shadow: none;
+}
+
+.header-btn {
+  background-color: var(--bg-btn);
+  border: 2px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-btn);
+  color: var(--text-primary);
   cursor: pointer;
   padding: 5px 9px;
-  font-size: 14px;
-  transition: all 0.15s ease;
+  font-family: var(--font-pixel-ui);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
 }
 
-.theme-toggle-btn:hover {
-  background-color: var(--bg-tile);
-  color: var(--text-primary);
+.header-btn:hover {
+  background-color: var(--bg-btn-hover);
+  color: #ffffff;
 }
 
-/* MetaMask Segmented Tabs */
+.header-btn:active {
+  box-shadow: var(--shadow-bevel-btn-active);
+  transform: translate(1px, 1px);
+}
+
+.sound-toggle-btn.muted {
+  opacity: 0.6;
+}
+
+/* Minecraft Creative Tabs Navigation */
 .tabs-nav {
   display: flex;
-  padding: 0 24px;
-  border-bottom: 1px solid var(--border-subtle);
-  gap: 20px;
-  background-color: var(--bg-card);
+  background-color: var(--border-dark);
+  padding: 6px 12px 0;
+  gap: 6px;
+  border-bottom: 3px solid var(--border-black);
 }
 
 .tab-btn {
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 14px 4px;
-  font-size: 14px;
-  font-weight: 600;
+  flex: 1;
+  padding: 10px 12px;
+  font-family: var(--font-pixel-heading);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  background-color: var(--bg-btn);
   color: var(--text-secondary);
+  border: 2px solid var(--border-black);
+  border-bottom: none;
   cursor: pointer;
-  transition: all 0.15s ease;
-  position: relative;
+  box-shadow: var(--shadow-bevel-btn);
+  text-shadow: 1px 1px 0px var(--text-shadow);
+  transition: none;
+  user-select: none;
 }
 
 .tab-btn:hover {
-  color: var(--text-primary);
+  background-color: var(--bg-btn-hover);
+  color: #ffffff;
 }
 
 .tab-btn.active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: inset 2px 2px 0px var(--border-light), inset -2px 0px 0px var(--border-dark);
+  position: relative;
+  top: 3px;
+  z-index: 2;
+  border-bottom: 3px solid var(--bg-card);
 }
 
-/* Main Content Area */
+/* Tab Content */
 .tab-content {
   display: none;
-  padding: 24px;
+  padding: 24px 20px;
 }
 
 .tab-content.active {
   display: block;
 }
 
-/* Page Intro Heading */
 .section-title {
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 6px;
+  font-family: var(--font-pixel-heading);
+  font-size: 13px;
+  letter-spacing: 0.5px;
   color: var(--text-primary);
+  text-shadow: 2px 2px 0px var(--text-shadow);
+  margin-bottom: 8px;
 }
 
 .section-desc {
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.6;
   color: var(--text-secondary);
-  margin-bottom: 20px;
-  line-height: 1.45;
+  margin-bottom: 18px;
 }
 
-/* Length Selector & Action Toolbar */
+.section-desc code {
+  font-family: var(--font-pixel-ui);
+  background: var(--bg-slot);
+  padding: 2px 5px;
+  border: 1px solid var(--border-black);
+  color: var(--text-primary);
+}
+
+/* Toolbar Row */
 .toolbar-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
+  margin-bottom: 14px;
 }
 
 .length-selector {
-  display: inline-flex;
-  background-color: var(--bg-tile);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-md);
-  padding: 3px;
+  display: flex;
+  gap: 6px;
 }
 
 .length-option {
-  background: none;
-  border: none;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 600;
+  background-color: var(--bg-btn);
+  border: 2px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-btn);
   color: var(--text-secondary);
-  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-family: var(--font-pixel-heading);
+  font-size: 9px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.length-option:hover {
+  background-color: var(--bg-btn-hover);
+  color: #ffffff;
 }
 
 .length-option.active {
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-primary);
+  color: #ffffff;
+  box-shadow: inset 2px 2px 0px #ffffff, inset -2px -2px 0px #000000;
+  text-shadow: 1px 1px 0px #000000;
 }
 
 .action-buttons {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
 }
 
 .btn-secondary {
+  background-color: var(--bg-btn);
+  border: 2px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-btn);
+  color: var(--text-primary);
+  font-family: var(--font-pixel-ui);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
-  color: var(--text-primary);
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all 0.15s ease;
+  user-select: none;
+  text-shadow: 1px 1px 0px var(--text-shadow);
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-tile);
-  border-color: var(--text-muted);
+  background-color: var(--bg-btn-hover);
+  color: #ffffff;
 }
 
-/* ==========================================================================
-   MetaMask Secret Recovery Phrase Grid
-   ========================================================================== */
+.btn-secondary:active {
+  box-shadow: var(--shadow-bevel-btn-active);
+  transform: translate(1px, 1px);
+}
+
+/* Minecraft Item Slot Grid */
 .phrase-grid-container {
   position: relative;
-  margin-bottom: 20px;
+  background-color: var(--bg-panel);
+  border: 3px solid var(--border-black);
+  box-shadow: inset 2px 2px 0px var(--border-dark), inset -2px -2px 0px var(--border-light);
+  padding: 12px;
+  margin-bottom: 12px;
 }
 
 .phrase-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 
-.phrase-grid.cols-4 {
-  grid-template-columns: repeat(4, 1fr);
+@media (max-width: 540px) {
+  .phrase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-/* Numbered Word Tile */
+/* Individual Minecraft Item Slot */
 .word-tile {
-  position: relative;
+  background-color: var(--bg-slot);
+  border: 2px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-slot);
+  padding: 8px 6px 6px;
   display: flex;
-  align-items: center;
-  background-color: var(--bg-tile);
-  border: 1px solid var(--border-tile);
-  border-radius: var(--radius-md);
-  padding: 4px 8px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  flex-direction: column;
+  position: relative;
+  min-height: 52px;
+  transition: none;
 }
 
 .word-tile:hover {
-  background-color: var(--bg-tile-hover);
+  background-color: var(--bg-slot-hover);
 }
 
 .word-tile.focused {
-  border-color: var(--border-focus);
+  background-color: var(--bg-slot-focus);
   outline: 2px solid var(--border-focus);
-  outline-offset: -1px;
-  background-color: var(--bg-card);
+  outline-offset: -2px;
 }
 
 .tile-number {
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--font-pixel-heading);
+  font-size: 8px;
   color: var(--text-muted);
-  width: 22px;
+  text-shadow: 1px 1px 0px #000000;
+  margin-bottom: 4px;
   user-select: none;
-  flex-shrink: 0;
+}
+
+[data-theme="light"] .tile-number {
+  text-shadow: 1px 1px 0px #ffffff;
 }
 
 .tile-input {
   width: 100%;
-  border: none;
   background: transparent;
-  color: var(--text-primary);
-  font-size: 13px;
-  font-family: inherit;
+  border: none;
   outline: none;
-  padding: 4px 0;
+  color: var(--text-primary);
+  font-family: var(--font-pixel-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 0px var(--text-shadow);
+  padding: 0;
 }
 
 .tile-input::placeholder {
   color: var(--text-muted);
-  opacity: 0.6;
+  font-weight: 400;
 }
 
 .tile-status {
-  width: 14px;
-  font-size: 11px;
-  text-align: center;
-  margin-left: 2px;
-  color: var(--success);
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.tile-status.invalid {
-  color: var(--danger);
+.tile-status.valid::after {
+  content: "✓";
+  font-family: var(--font-pixel-ui);
+  font-size: 9px;
+  font-weight: bold;
+  color: #ffffff;
 }
 
-/* Autocomplete Suggestion Dropdown */
+[data-theme="light"] .tile-status.valid::after {
+  color: #000000;
+}
+
+.tile-status.invalid::after {
+  content: "✕";
+  font-family: var(--font-pixel-ui);
+  font-size: 9px;
+  font-weight: bold;
+  color: #888888;
+}
+
+/* Autocomplete Dropdown (Minecraft Tooltip Style) */
 .autocomplete-dropdown {
   position: absolute;
-  z-index: 100;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-dropdown);
+  background-color: #0a0a0a;
+  border: 2px solid #555555;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
   max-height: 180px;
   overflow-y: auto;
+  z-index: 100;
   display: none;
-  min-width: 140px;
+  min-width: 130px;
+}
+
+.autocomplete-dropdown.show {
+  display: block;
 }
 
 .autocomplete-item {
-  padding: 7px 12px;
-  font-size: 13px;
-  color: var(--text-primary);
+  padding: 6px 10px;
+  font-family: var(--font-pixel-ui);
+  font-size: 11px;
+  color: #ffffff;
   cursor: pointer;
-  transition: background-color 0.1s ease;
 }
 
 .autocomplete-item:hover,
-.autocomplete-item.selected {
-  background-color: var(--primary-subtle);
-  color: var(--primary);
-  font-weight: 600;
+.autocomplete-item.active {
+  background-color: #333333;
+  color: #ffffff;
+  outline: 1px solid #ffffff;
 }
 
-/* Validation Indicator Bar */
+/* Phrase Meta Bar */
 .phrase-meta-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 8px;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-secondary);
+  padding: 0 4px;
 }
 
 .phrase-validity {
-  font-weight: 600;
+  font-family: var(--font-pixel-heading);
+  font-size: 9px;
+  color: var(--text-primary);
+  text-shadow: 1px 1px 0px var(--text-shadow);
 }
 
-.phrase-validity.valid {
-  color: var(--success);
+.phrase-hint {
+  font-size: 10px;
+  color: var(--text-muted);
 }
 
-/* ==========================================================================
-   Form Fields (Clean MetaMask Standard)
-   ========================================================================== */
+/* Form Groups */
 .form-group {
   margin-bottom: 16px;
 }
 
 .form-label {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--font-pixel-heading);
+  font-size: 9px;
+  letter-spacing: 0.5px;
   color: var(--text-primary);
+  text-shadow: 1px 1px 0px var(--text-shadow);
   margin-bottom: 6px;
 }
 
-.form-helper {
+.form-input,
+.form-textarea {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 2px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-input);
+  color: var(--text-primary);
+  font-family: var(--font-pixel-ui);
   font-size: 12px;
-  color: var(--text-secondary);
-  margin-top: 4px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: 2px solid var(--border-focus);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+.form-helper {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-top: 5px;
 }
 
 .input-with-button {
@@ -450,206 +611,186 @@ body {
   align-items: center;
 }
 
-.form-input {
-  width: 100%;
-  padding: 10px 14px;
-  font-size: 14px;
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background-color: var(--bg-input);
-  color: var(--text-primary);
-  transition: border-color 0.15s ease;
-  outline: none;
-}
-
-.form-input:focus {
-  border-color: var(--border-focus);
-  outline: 2px solid var(--border-focus);
-  outline-offset: -1px;
+.input-with-button .form-input {
+  padding-right: 42px;
 }
 
 .input-icon-btn {
   position: absolute;
-  right: 10px;
-  background: none;
-  border: none;
-  color: var(--text-muted);
+  right: 6px;
+  background: var(--bg-btn);
+  border: 1px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-btn);
+  color: var(--text-primary);
   cursor: pointer;
-  padding: 4px;
-  font-size: 15px;
+  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .input-icon-btn:hover {
-  color: var(--text-primary);
+  background-color: var(--bg-btn-hover);
 }
 
-.form-textarea {
-  width: 100%;
-  padding: 10px 14px;
-  font-size: 13px;
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-md);
-  background-color: var(--bg-input);
-  color: var(--text-primary);
-  resize: vertical;
-  min-height: 60px;
-  font-family: inherit;
-  outline: none;
-}
-
-.form-textarea:focus {
-  border-color: var(--border-focus);
-  outline: 2px solid var(--border-focus);
-  outline-offset: -1px;
-}
-
-/* Primary MetaMask Blue Action Button */
+/* Main Minecraft Primary Action Button */
 .btn-primary {
   width: 100%;
-  padding: 14px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-inverse);
-  background-color: var(--primary);
-  border: none;
-  border-radius: var(--radius-pill);
+  background-color: var(--bg-primary);
+  border: 3px solid var(--border-black);
+  box-shadow: inset 2px 2px 0px #888888, inset -2px -2px 0px #181818;
+  color: #ffffff;
+  font-family: var(--font-pixel-heading);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  padding: 14px 16px;
   cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
-  margin-top: 10px;
+  text-shadow: 2px 2px 0px #000000;
+  user-select: none;
+  margin-top: 8px;
+}
+
+.btn-primary:hover {
+  background-color: var(--bg-primary-hover);
+  box-shadow: inset 2px 2px 0px #aaaaaa, inset -2px -2px 0px #181818;
+}
+
+.btn-primary:active {
+  background-color: var(--bg-primary-active);
+  box-shadow: inset -2px -2px 0px #888888, inset 2px 2px 0px #181818;
+  transform: translate(1px, 1px);
+}
+
+/* Save Success Confirmation Box */
+.save-success-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background-color: var(--bg-panel);
+  border: 2px solid var(--border-black);
+  box-shadow: inset 2px 2px 0px var(--border-light), inset -2px -2px 0px var(--border-dark);
+}
+
+.save-success-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.btn-primary:hover:not(:disabled) {
-  background-color: var(--primary-hover);
+.save-success-heading {
+  font-family: var(--font-pixel-heading);
+  font-size: 10px;
+  color: #ffffff;
+  text-shadow: 1px 1px 0px #000000;
 }
 
-.btn-primary:active:not(:disabled) {
-  background-color: var(--primary-active);
+[data-theme="light"] .save-success-heading {
+  color: #000000;
+  text-shadow: 1px 1px 0px #ffffff;
 }
 
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.save-success-filepath {
+  font-family: var(--font-pixel-ui);
+  font-size: 11px;
+  color: var(--text-secondary);
+  word-break: break-all;
+  margin-top: 4px;
 }
 
-/* File Upload Area (Decrypt Tab) */
+/* Dropzone (Minecraft Chest Container) */
 .dropzone {
-  border: 2px dashed var(--border-card);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+  background-color: var(--bg-slot);
+  border: 3px dashed var(--border-light);
+  box-shadow: var(--shadow-bevel-slot);
+  padding: 32px 16px;
   text-align: center;
-  background-color: var(--bg-tile);
   cursor: pointer;
-  transition: all 0.15s ease;
   margin-bottom: 18px;
+  user-select: none;
 }
 
 .dropzone:hover,
 .dropzone.dragover {
-  border-color: var(--primary);
-  background-color: var(--primary-subtle);
+  border-color: #ffffff;
+  background-color: var(--bg-slot-hover);
 }
 
-.dropzone-icon {
-  font-size: 28px;
-  margin-bottom: 8px;
+.dropzone-chest-icon {
+  margin-bottom: 10px;
 }
 
 .dropzone-text {
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--font-pixel-heading);
+  font-size: 10px;
+  letter-spacing: 0.5px;
   color: var(--text-primary);
+  text-shadow: 1px 1px 0px var(--text-shadow);
+  margin-bottom: 6px;
 }
 
 .dropzone-sub {
-  font-size: 12px;
+  font-size: 10px;
   color: var(--text-muted);
-  margin-top: 2px;
 }
 
-/* Decrypted Result Card */
+/* Result Card */
 .result-card {
-  margin-top: 20px;
-  padding: 18px;
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  background-color: var(--bg-tile);
   display: none;
-}
-
-.result-card.active {
-  display: block;
+  margin-top: 24px;
+  padding: 16px;
+  background-color: var(--bg-panel);
+  border: 3px solid var(--border-black);
+  box-shadow: inset 2px 2px 0px var(--border-light), inset -2px -2px 0px var(--border-dark);
 }
 
 .result-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  justify-content: space-between;
+  margin-bottom: 12px;
 }
 
 .result-title {
-  font-size: 14px;
-  font-weight: 700;
+  font-family: var(--font-pixel-heading);
+  font-size: 11px;
   color: var(--text-primary);
+  text-shadow: 1px 1px 0px var(--text-shadow);
 }
 
 .notes-display-box {
-  margin-top: 14px;
-  padding: 10px 14px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  font-size: 13px;
-  color: var(--text-secondary);
+  background-color: var(--bg-slot);
+  border: 2px solid var(--border-black);
+  box-shadow: var(--shadow-bevel-slot);
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--text-primary);
+  min-height: 38px;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
-/* Toast Notification (MetaMask Style) */
+/* Minecraft Toast Notification */
 .toast-container {
   position: fixed;
   bottom: 24px;
   left: 50%;
-  transform: translateX(-50%);
-  background-color: #1E293B;
-  color: #FFFFFF;
-  padding: 10px 20px;
-  border-radius: var(--radius-pill);
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: var(--shadow-dropdown);
+  transform: translateX(-50%) translateY(100px);
+  background-color: #0a0a0a;
+  border: 3px solid var(--border-black);
+  box-shadow: inset 2px 2px 0px #555555, inset -2px -2px 0px #111111, 0 8px 24px rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  padding: 10px 18px;
+  font-family: var(--font-pixel-heading);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 0px #000000;
+  z-index: 9999;
   opacity: 0;
+  transition: transform 0.2s steps(4), opacity 0.2s steps(4);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .toast-container.show {
+  transform: translateX(-50%) translateY(0);
   opacity: 1;
-  transform: translateX(-50%) translateY(-6px);
-}
-
-/* Responsive */
-@media (max-width: 480px) {
-  body {
-    padding: 0;
-  }
-  .app-container {
-    border-radius: 0;
-    border: none;
-    min-height: 100vh;
-  }
-  .phrase-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .phrase-grid.cols-4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }

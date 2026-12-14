@@ -1,7 +1,7 @@
 """
 SeedSafe Web Application (Flask)
 ----------------------------------
-Serves the clean MetaMask-inspired UI and provides local REST endpoints
+Serves the Minecraft UI/UX with Cyber Sound effects and provides local REST endpoints
 for offline seed phrase validation, encryption, and decryption.
 """
 

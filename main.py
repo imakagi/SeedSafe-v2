@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 SeedSafe entry point.
-Clean MetaMask-inspired UI/UX for BIP-39 Cryptographic Vaults.
+Minecraft UI/UX & Cyber Sound for BIP-39 Cryptographic Vaults.
 
 Usage:
     python3 main.py          # Launches desktop window (Flask + PyWebView)
@@ -16,7 +16,7 @@ import webbrowser
 
 
 def run_desktop():
-    """Launches the clean MetaMask UI in a standalone native desktop window."""
+    """Launches the Minecraft UI in a standalone native desktop window."""
     try:
         import webview
         from seedvault.web_app import app

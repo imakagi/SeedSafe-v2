@@ -4,16 +4,16 @@
 
   <br />
 
-  # SeedSafe
+  # SeedSafe v2 - Renewed
   **Clean, Air-Gapped BIP-39 Cryptographic Seed Phrase Vault**
 
   <p align="center">
     <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.9+-3776AB?style=flat&logo=python&logoColor=white" alt="Python 3.9+" /></a>
-    <a href="https://flask.palletsprojects.com"><img src="https://img.shields.io/badge/UI-MetaMask_Clean_Web-0376C9?style=flat&logo=flask&logoColor=white" alt="MetaMask UI" /></a>
-    <a href="https://en.bitcoin.it/wiki/BIP_0039"><img src="https://img.shields.io/badge/Standard-BIP--39_English-10B981?style=flat&logo=bitcoin&logoColor=white" alt="BIP-39" /></a>
-    <a href="#"><img src="https://img.shields.io/badge/Encryption-AES--256--GCM-4F46E5?style=flat" alt="AES-256-GCM" /></a>
-    <a href="#"><img src="https://img.shields.io/badge/KDF-Argon2id-0284C7?style=flat" alt="Argon2id" /></a>
-    <a href="#"><img src="https://img.shields.io/badge/Network-100%25_Air--Gapped-16A34A?style=flat" alt="Air-Gapped" /></a>
+    <a href="https://flask.palletsprojects.com"><img src="https://img.shields.io/badge/UI-Minecraft_Monochrome-383838?style=flat&logo=flask&logoColor=white" alt="Minecraft UI" /></a>
+    <a href="https://en.bitcoin.it/wiki/BIP_0039"><img src="https://img.shields.io/badge/Standard-BIP--39_English-555555?style=flat&logo=bitcoin&logoColor=white" alt="BIP-39" /></a>
+    <a href="#"><img src="https://img.shields.io/badge/Encryption-AES--256--GCM-222222?style=flat" alt="AES-256-GCM" /></a>
+    <a href="#"><img src="https://img.shields.io/badge/Audio-Cyber_Sound_FX-444444?style=flat" alt="Cyber Sound" /></a>
+    <a href="#"><img src="https://img.shields.io/badge/Network-100%25_Air--Gapped-111111?style=flat" alt="Air-Gapped" /></a>
   </p>
 
   <p align="center">
@@ -23,15 +23,20 @@
 
 ---
 
-## 🦊 Clean MetaMask UI/UX Design
+## 🔲 Minecraft UI/UX
 
-SeedSafe is built with an authentic, clean **MetaMask wallet design system** — deliberately eliminating neon sci-fi gradients, rainbow badges, and AI-generated visual clutter:
+<div align="center">
+ <img src="https://imagetourl.cloud/1roitiau6rl2.png"" alt="SeedSafe-v2" width="100%" />
+ </div>
 
-- **Minimalist & Trustworthy**: Soft off-white and charcoal neutrals with standard MetaMask Blue (`#0376C9`) accents.
-- **Light & Dark Mode**: One-click theme toggle (☀️ / 🌙) that seamlessly switches between MetaMask Light and MetaMask Dark.
-- **MetaMask Numbered Seed Grid**: Crisp numbered tiles (`1. abandon`, `2. ability`...) with smooth focus states and clean inline validation.
-- **Clean Action Toolbar**: Minimalist `📋 Copy to clipboard`, `📋 Paste`, `👁️ Hide / Reveal`, and `🗑️ Clear` buttons.
-- **Zero Distractions**: No glowing sci-fi borders, no neon badges — just standard, professional software.
+--- 
+SeedSafe features an authentic **Minecraft GUI design system** paired with zero-latency synthesized **Cyber Audio Effects** and strictly monochrome iconography:
+
+- **Authentic Minecraft GUI Layout**: 3D beveled stone panels, chunky pixel typography (local offline *Press Start 2P* and *Silkscreen*), and creative inventory tabs.
+- **Inventory Item Slot Grid**: 12 and 24-word phrases are formatted as Minecraft item slots with selection cursor outlines, pixel indices (`01.`, `02.`...), and inline verification indicators.
+- **Strictly Monochrome Icons**: 100% monochrome SVG and pixel-art iconography (pixel chest/vault, copy sheets, clipboard, eye shields, trash bin, audio waves) with zero rainbow or colorful logos.
+- **Built-in Cyber Sound Synthesizer**: Web Audio API engine providing tactile cyber clicks, slot select sounds, data upload chirps, access granted arpeggios, and lock/unlock soundscapes with a header mute/unmute toggle.
+- **Themes**: One-click toggle between Netherite / Bedrock Dark and Classic Stone GUI.
 
 ---
 

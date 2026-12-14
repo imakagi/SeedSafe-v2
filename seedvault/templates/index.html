@@ -10,68 +10,95 @@
 <body>
 
   <div class="app-container">
-    <!-- Header -->
+    <!-- Minecraft GUI Header -->
     <header class="app-header">
       <div class="brand-wrapper">
-        <img src="/static/img/logo_64.png" alt="SeedSafe Logo" class="brand-logo" onerror="this.style.display='none'">
-        <div class="brand-title">Seed<span>Safe</span></div>
+        <img src="/static/img/logo_64.png" alt="SeedSafe Vault Block" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-title">SEED<span>SAFE</span></div>
       </div>
       <div class="header-actions">
         <div class="offline-pill">
-          <span class="status-dot"></span>
-          <span>100% Offline</span>
+          <span class="status-pixel"></span>
+          <span>100% OFFLINE</span>
         </div>
-        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Light / Dark Mode">☀️</button>
+        <!-- Cyber Audio Toggle -->
+        <button id="sound-toggle" class="header-btn sound-toggle-btn active" title="Toggle Cyber Sound Effects">
+          <svg class="mono-icon sound-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <svg class="mono-icon sound-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display: none;">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27l4.73 4.73H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+          <span class="btn-sound-label">CYBER FX</span>
+        </button>
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="header-btn theme-toggle-btn" title="Toggle Theme">
+          <svg class="mono-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2h2v4h-2zM12 18h2v4h-2zM2 12h4v2H2zM18 12h4v2h-4zM5 5h3v3H5zM16 16h3v3h-3zM5 19h3v-3H5zM16 8h3V5h-3zM9 9h6v6H9z"/>
+          </svg>
+        </button>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
+    <!-- Minecraft GUI Creative Tabs -->
     <nav class="tabs-nav">
-      <button id="tab-encrypt-btn" class="tab-btn active">Encrypt Vault</button>
-      <button id="tab-decrypt-btn" class="tab-btn">Decrypt Vault</button>
+      <button id="tab-encrypt-btn" class="tab-btn active">ENCRYPT VAULT</button>
+      <button id="tab-decrypt-btn" class="tab-btn">DECRYPT VAULT</button>
     </nav>
 
     <!-- Tab 1: Encrypt Vault -->
     <main id="tab-encrypt-content" class="tab-content active">
       <h2 class="section-title">Secret Recovery Phrase</h2>
       <p class="section-desc">
-        Enter your 12 or 24-word recovery phrase or paste from clipboard. Your phrase will be verified against the official BIP-39 dictionary and encrypted locally.
+        Enter your 12 or 24-word recovery phrase or paste from clipboard. Your phrase is verified against the official BIP-39 dictionary and encrypted locally.
       </p>
 
       <!-- Length & Action Toolbar -->
       <div class="toolbar-row">
         <div class="length-selector">
-          <button id="btn-12" class="length-option active">12 Words</button>
-          <button id="btn-24" class="length-option">24 Words</button>
+          <button id="btn-12" class="length-option active">12 WORDS</button>
+          <button id="btn-24" class="length-option">24 WORDS</button>
         </div>
         <div class="action-buttons">
           <button id="btn-paste-phrase" class="btn-secondary" title="Paste phrase from clipboard">
-            <span>📋</span> Paste
+            <svg class="mono-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M19 2h-4.18C14.4.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16z"/>
+            </svg>
+            <span>PASTE</span>
           </button>
           <button id="btn-copy-phrase" class="btn-secondary" title="Copy phrase to clipboard">
-            <span>📋</span> Copy
+            <svg class="mono-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+            <span>COPY</span>
           </button>
           <button id="btn-mask-phrase" class="btn-secondary" title="Hide or reveal phrase">
-            <span>👁️</span> Hide
+            <svg class="mono-icon mask-icon-hide" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+            <span class="mask-label">HIDE</span>
           </button>
           <button id="btn-clear-phrase" class="btn-secondary" title="Clear all words">
-            <span>🗑️</span> Clear
+            <svg class="mono-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+            </svg>
+            <span>CLEAR</span>
           </button>
         </div>
       </div>
 
-      <!-- Phrase Grid -->
+      <!-- Minecraft Item Slot Grid -->
       <div class="phrase-grid-container">
         <div id="encrypt-grid" class="phrase-grid">
-          <div class="word-tile" data-index="1"><span class="tile-number">1.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="1" placeholder="word"><span class="tile-status"></span></div>
-          <div class="word-tile" data-index="2"><span class="tile-number">2.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="2" placeholder="word"><span class="tile-status"></span></div>
-          <div class="word-tile" data-index="3"><span class="tile-number">3.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="3" placeholder="word"><span class="tile-status"></span></div>
-          <div class="word-tile" data-index="4"><span class="tile-number">4.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="4" placeholder="word"><span class="tile-status"></span></div>
-          <div class="word-tile" data-index="5"><span class="tile-number">5.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="5" placeholder="word"><span class="tile-status"></span></div>
-          <div class="word-tile" data-index="6"><span class="tile-number">6.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="6" placeholder="word"><span class="tile-status"></span></div>
-          <div class="word-tile" data-index="7"><span class="tile-number">7.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="7" placeholder="word"><span class="tile-status"></span></div>
-          <div class="word-tile" data-index="8"><span class="tile-number">8.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="8" placeholder="word"><span class="tile-status"></span></div>
-          <div class="word-tile" data-index="9"><span class="tile-number">9.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="9" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="1"><span class="tile-number">01.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="1" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="2"><span class="tile-number">02.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="2" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="3"><span class="tile-number">03.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="3" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="4"><span class="tile-number">04.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="4" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="5"><span class="tile-number">05.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="5" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="6"><span class="tile-number">06.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="6" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="7"><span class="tile-number">07.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="7" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="8"><span class="tile-number">08.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="8" placeholder="word"><span class="tile-status"></span></div>
+          <div class="word-tile" data-index="9"><span class="tile-number">09.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="9" placeholder="word"><span class="tile-status"></span></div>
           <div class="word-tile" data-index="10"><span class="tile-number">10.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="10" placeholder="word"><span class="tile-status"></span></div>
           <div class="word-tile" data-index="11"><span class="tile-number">11.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="11" placeholder="word"><span class="tile-status"></span></div>
           <div class="word-tile" data-index="12"><span class="tile-number">12.</span><input type="text" class="tile-input" autocomplete="off" spellcheck="false" data-index="12" placeholder="word"><span class="tile-status"></span></div>
@@ -80,44 +107,51 @@
       </div>
 
       <div class="phrase-meta-bar">
-        <span id="phrase-status" class="phrase-validity">0/12 words</span>
-        <span class="phrase-hint">Press Tab or Space to auto-complete</span>
+        <span id="phrase-status" class="phrase-validity">0/12 WORDS</span>
+        <span class="phrase-hint">TAB / SPACE AUTO-COMPLETES</span>
       </div>
 
-      <!-- Credentials Form -->
-      <div class="form-group" style="margin-top: 18px;">
-        <label class="form-label" for="pwd-encrypt">Master Password</label>
+      <!-- Minecraft Form Group -->
+      <div class="form-group" style="margin-top: 20px;">
+        <label class="form-label" for="pwd-encrypt">MASTER PASSWORD</label>
         <div class="input-with-button">
-          <input type="password" id="pwd-encrypt" class="form-input" placeholder="Enter strong vault password" autocomplete="new-password">
-          <button type="button" id="pwd-encrypt-toggle" class="input-icon-btn" title="Show/Hide Password">👁️</button>
+          <input type="password" id="pwd-encrypt" class="form-input" placeholder="Enter vault encryption password" autocomplete="new-password">
+          <button type="button" id="pwd-encrypt-toggle" class="input-icon-btn" title="Toggle Password Visibility">
+            <svg class="mono-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+          </button>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="magic-encrypt">Magic Number</label>
+        <label class="form-label" for="magic-encrypt">MAGIC NUMBER</label>
         <input type="text" id="magic-encrypt" class="form-input" placeholder="e.g. 74829 (any integer pepper)">
-        <div class="form-helper">Secondary secret factor used in Argon2id key derivation. Both password and magic number are required to decrypt.</div>
+        <div class="form-helper">Secondary secret factor in Argon2id key derivation. Both password and magic number are required to decrypt.</div>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="notes-encrypt">Vault Notes (Optional)</label>
-        <textarea id="notes-encrypt" class="form-textarea" placeholder="e.g. Ledger hardware backup, derivation path m/44'/60'/0'/0"></textarea>
+        <label class="form-label" for="notes-encrypt">VAULT NOTES (OPTIONAL)</label>
+        <textarea id="notes-encrypt" class="form-textarea" placeholder="e.g. Hardware wallet backup, derivation path m/44'/60'/0'/0"></textarea>
       </div>
 
-      <!-- Submit Action -->
+      <!-- Primary Minecraft Action Button -->
       <button id="btn-submit-encrypt" class="btn-primary">
-        Encrypt & Save Vault (.xxxx)
+        ENCRYPT &amp; SAVE VAULT (.XXXX)
       </button>
 
       <!-- Save Location Confirmation Box -->
-      <div id="save-success-box" class="save-success-box" style="display: none; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--success); border-radius: var(--radius-md); background-color: var(--success-subtle);">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+      <div id="save-success-box" class="save-success-box" style="display: none;">
+        <div class="save-success-inner">
           <div>
-            <div style="font-weight: 700; font-size: 13px; color: var(--success);">✓ Vault Saved to Disk</div>
-            <div id="save-success-path" style="font-size: 12px; color: var(--text-primary); word-break: break-all; margin-top: 2px;"></div>
+            <div class="save-success-heading">VAULT SAVED TO DISK</div>
+            <div id="save-success-path" class="save-success-filepath"></div>
           </div>
-          <button id="btn-open-folder" type="button" class="btn-secondary" style="flex-shrink: 0; padding: 4px 10px; font-size: 11px;">
-            <span>📂</span> Show in Folder
+          <button id="btn-open-folder" type="button" class="btn-secondary" style="flex-shrink: 0;">
+            <svg class="mono-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+              <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+            </svg>
+            <span>SHOW IN FOLDER</span>
           </button>
         </div>
       </div>
@@ -130,43 +164,72 @@
         Select your encrypted <code>.xxxx</code> file and enter the credentials used when creating the vault.
       </p>
 
-      <!-- File Dropzone -->
+      <!-- Minecraft Inset Dropzone -->
       <div id="dropzone" class="dropzone">
-        <div class="dropzone-icon">📁</div>
-        <div id="dropzone-text" class="dropzone-text">Click or drag & drop .xxxx vault file here</div>
-        <div class="dropzone-sub">Local binary file format</div>
+        <div class="dropzone-icon">
+          <svg class="mono-icon dropzone-chest-icon" viewBox="0 0 32 32" width="48" height="48" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="26" height="1" fill="#0a0a0a" />
+            <rect x="2" y="2" width="28" height="1" fill="#0a0a0a" />
+            <rect x="1" y="3" width="30" height="26" fill="#0a0a0a" />
+            <rect x="2" y="29" width="28" height="1" fill="#0a0a0a" />
+            <rect x="3" y="30" width="26" height="1" fill="#0a0a0a" />
+            <rect x="2" y="3" width="28" height="2" fill="#e6e6e6" />
+            <rect x="2" y="3" width="2" height="26" fill="#e6e6e6" />
+            <rect x="4" y="5" width="24" height="6" fill="#5a5a5a" />
+            <rect x="2" y="11" width="28" height="1" fill="#262626" />
+            <rect x="1" y="12" width="30" height="1" fill="#0a0a0a" />
+            <rect x="2" y="13" width="28" height="1" fill="#262626" />
+            <rect x="4" y="14" width="24" height="13" fill="#5a5a5a" />
+            <rect x="13" y="14" width="6" height="7" fill="#f5f5f5" />
+            <rect x="15" y="17" width="2" height="2" fill="#000000" />
+            <rect x="2" y="27" width="28" height="2" fill="#262626" />
+            <rect x="28" y="3" width="2" height="26" fill="#262626" />
+          </svg>
+        </div>
+        <div id="dropzone-text" class="dropzone-text">CLICK OR DRAG &amp; DROP .XXXX VAULT FILE</div>
+        <div class="dropzone-sub">ENCRYPTED AIR-GAPPED BINARY</div>
         <input type="file" id="file-input" accept=".xxxx" style="display: none;">
       </div>
 
       <!-- Credentials Form -->
       <div class="form-group">
-        <label class="form-label" for="pwd-decrypt">Master Password</label>
+        <label class="form-label" for="pwd-decrypt">MASTER PASSWORD</label>
         <div class="input-with-button">
-          <input type="password" id="pwd-decrypt" class="form-input" placeholder="Enter vault password">
-          <button type="button" id="pwd-decrypt-toggle" class="input-icon-btn" title="Show/Hide Password">👁️</button>
+          <input type="password" id="pwd-decrypt" class="form-input" placeholder="Enter vault encryption password">
+          <button type="button" id="pwd-decrypt-toggle" class="input-icon-btn" title="Toggle Password Visibility">
+            <svg class="mono-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+          </button>
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="magic-decrypt">Magic Number</label>
+        <label class="form-label" for="magic-decrypt">MAGIC NUMBER</label>
         <input type="text" id="magic-decrypt" class="form-input" placeholder="Enter integer pepper used during encryption">
       </div>
 
       <!-- Submit Action -->
       <button id="btn-submit-decrypt" class="btn-primary">
-        Decrypt Vault
+        DECRYPT VAULT
       </button>
 
       <!-- Decrypted Result -->
       <div id="result-card" class="result-card">
         <div class="result-header">
-          <div class="result-title">Secret Recovery Phrase</div>
+          <div class="result-title">SECRET RECOVERY PHRASE</div>
           <div class="action-buttons">
             <button id="btn-copy-result" class="btn-secondary">
-              <span>📋</span> Copy to clipboard
+              <svg class="mono-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+              </svg>
+              <span>COPY</span>
             </button>
             <button id="btn-mask-result" class="btn-secondary">
-              <span>👁️</span> Hide
+              <svg class="mono-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+              <span class="mask-label">HIDE</span>
             </button>
           </div>
         </div>
@@ -174,10 +237,13 @@
         <div id="decrypt-grid" class="phrase-grid"></div>
 
         <div class="form-group" style="margin-top: 16px; margin-bottom: 0;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-            <label class="form-label" style="margin-bottom: 0;">Decrypted Notes</label>
-            <button id="btn-copy-notes" class="btn-secondary" style="padding: 3px 8px; font-size: 11px;">
-              <span>📋</span> Copy
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label class="form-label" style="margin-bottom: 0;">DECRYPTED NOTES</label>
+            <button id="btn-copy-notes" class="btn-secondary" style="padding: 4px 8px; font-size: 10px;">
+              <svg class="mono-icon" viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+              </svg>
+              <span>COPY</span>
             </button>
           </div>
           <div id="notes-display" class="notes-display-box">No notes attached.</div>
@@ -186,8 +252,8 @@
     </main>
   </div>
 
-  <!-- MetaMask-style Toast Notification -->
-  <div id="toast" class="toast-container">Notification</div>
+  <!-- Minecraft Toast Notification -->
+  <div id="toast" class="toast-container">NOTIFICATION</div>
 
   <script src="/static/js/app.js"></script>
 </body>

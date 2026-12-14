@@ -27,29 +27,29 @@ from . import vault
 from . import wordlist
 
 # ---------------------------------------------------------------------------
-# Design System & Palette (MetaMask Clean Minimal Dark Theme)
+# Design System & Palette (Minecraft Monochrome Stone / Iron Theme)
 # ---------------------------------------------------------------------------
-BG_DARK = "#141618"          # MetaMask charcoal background
-BG_PANEL = "#1D2024"         # MetaMask card background
-BG_CARD = "#24272A"          # MetaMask tile background
-BG_FIELD = "#24272A"         # Input background
-BG_FIELD_FOCUS = "#2B2E33"   # Focused input background
-BORDER_MUTED = "#3B4046"     # Subtle neutral border
-BORDER_FOCUS = "#0376C9"     # MetaMask Blue focus ring
-BORDER_WARN = "#D73A49"      # Warning border
+BG_DARK = "#121212"          # Bedrock dark background
+BG_PANEL = "#1E1E1E"         # Minecraft GUI panel background
+BG_CARD = "#242424"          # Minecraft inventory slot frame
+BG_FIELD = "#181818"         # Slot / Input background
+BG_FIELD_FOCUS = "#222222"   # Focused slot background
+BORDER_MUTED = "#383838"     # Subtle neutral pixel border
+BORDER_FOCUS = "#FFFFFF"     # White selection outline
+BORDER_WARN = "#666666"      # Warning border
 
-ACCENT = "#0376C9"           # MetaMask Brand Blue
-ACCENT_HOVER = "#0261A4"
-ACCENT_CYAN = "#0376C9"
-ACCENT_CYAN_HOVER = "#0261A4"
-ACCENT_MUTED = "#1E293B"
+ACCENT = "#555555"           # Minecraft iron button face
+ACCENT_HOVER = "#777777"
+ACCENT_CYAN = "#555555"
+ACCENT_CYAN_HOVER = "#777777"
+ACCENT_MUTED = "#2A2A2A"
 
-TEXT_PRIMARY = "#FFFFFF"     # Clean white
-TEXT_SECONDARY = "#9FA6AE"   # Neutral muted slate
-TEXT_SUBTLE = "#848C96"      # Muted number label
-SUCCESS = "#28A745"          # Standard green
-WARNING = "#D73A49"
-DANGER = "#D73A49"
+TEXT_PRIMARY = "#FFFFFF"     # Crisp white
+TEXT_SECONDARY = "#AAAAAA"   # Muted silver
+TEXT_SUBTLE = "#777777"      # Muted number label
+SUCCESS = "#E0E0E0"          # Monochrome valid
+WARNING = "#888888"
+DANGER = "#888888"
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")

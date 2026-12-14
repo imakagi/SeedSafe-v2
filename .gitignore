@@ -12,6 +12,8 @@ build/
 develop-eggs/
 dist/
 downloads/
+scripts/
+tests/
 eggs/
 .eggs/
 lib/
