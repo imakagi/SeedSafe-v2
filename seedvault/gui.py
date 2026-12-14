@@ -1100,7 +1100,7 @@ class SeedSafeApp(ctk.CTk):
         )
         subtitle.pack(anchor="w")
 
-        # Status Pill Right (MetaMask clean standard)
+        # Status Pill Right (Minecraft clean standard)
         status_pill = ctk.CTkFrame(inner, fg_color=BG_CARD, corner_radius=12, border_width=1, border_color=BORDER_MUTED)
         status_pill.pack(side="right")
         ctk.CTkLabel(
